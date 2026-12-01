@@ -2,11 +2,16 @@
 import sys
 import argparse
 import os
-from socru import __version__ as version
+import pkg_resources
 sys.path.append('../')
 sys.path.append('./')
 from socru.SocruCreate import SocruCreate
 
+version = ''
+try:
+	version = pkg_resources.get_distribution("socru").version
+except pkg_resources.DistributionNotFound:
+	version = 'x.y.z'
 
 parser = argparse.ArgumentParser(
     description = '''
